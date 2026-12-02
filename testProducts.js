@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
 const Product = require('./models/Product');
+require('dotenv').config();
 
 const connectDB = async () => {
   try {
-    await mongoose.connect('mongodb+srv://avielmbe:M1234566@shufersal.j7gq2sy.mongodb.net/Shufersal?retryWrites=true&w=majority&appName=Shufersal', {});
+    const connectionString = process.env.MONGODB_CONNECTION_STRING;
+    await mongoose.connect(connectionString, {});
     console.log('MongoDB connected...');
 
     const products = await Product.find({});
@@ -16,4 +18,3 @@ const connectDB = async () => {
 };
 
 connectDB();
-
